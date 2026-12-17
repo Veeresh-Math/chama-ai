@@ -1,222 +1,354 @@
-# Cham.ai
+<!--
+  CHAM.AI — AURORA GLASS PROJECT README
+  ─────────────────────────────────────
+  Dark:  #0b1220 panel · #f5f7ff text · blue #0a84ff · cyan #64d2ff
+  Light: #f7f9fc page · #141a24 text · blue #0066cc
+  Rhythm: hero → badges → hackathon → what → journeys → features →
+          agent council → architecture → stack → quickstart → env →
+          testing → docs → license.
+-->
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/hero.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg">
+  <img alt="Cham.ai — AI-powered wealth collective with community savings circles, gig escrow, and PayPal payouts governed by an AI agent council" src="./assets/hero.svg" width="100%">
+</picture>
+
+<br/>
 
 <div align="center">
-  <h1>AI-Powered Wealth Collective</h1>
-  <p>Transform communities into thriving wealth ecosystems where members save, invest, and grow together</p>
-  
-  <br/>
-  
-  <a href="https://github.com/Veeresh-Math/chama-ai">
-    <img src="https://img.shields.io/github/stars/Veeresh-Math/chama-ai?style=for-the-badge&logo=github&logoColor=white&color=ff0066" alt="GitHub stars">
-  </a>
-  <a href="https://github.com/Veeresh-Math/chama-ai/issues">
-    <img src="https://img.shields.io/github/issues/Veeresh-Math/chama-ai?style=for-the-badge&logo=github&logoColor=white&color=ffd43b" alt="GitHub issues">
-  </a>
-  <a href="https://github.com/Veeresh-Math/chama-ai/graphs/contributors">
-    <img src="https://img.shields.io/github/contributors/Veeresh-Math/chama-ai?style=for-the-badge&logo=github&logoColor=white&color=00d099" alt="GitHub contributors">
-  </a>
-  <a href="https://github.com/Veeresh-Math/chama-ai/blob/main/LICENSE">
-    <img src="https://img.shields.io/github/license/Veeresh-Math/chama-ai?style=for-the-badge&logo=github&logoColor=white&color=6366f1" alt="License: MIT">
-  </a>
-  <a href="https://github.com/Veeresh-Math/chama-ai/commits/main">
-    <img src="https://img.shields.io/github/last-commit/Veeresh-Math/chama-ai?style=for-the-badge&logo=github&logoColor=white&color=f472b6" alt="Last commit">
-  </a>
+
+[![PayPal AI Hackathon 2026](https://img.shields.io/badge/PayPal%20AI%20Hackathon-2026-003087?style=for-the-badge&logo=paypal&logoColor=white)](HACKATHON_SUBMISSION.md)
+[![Next.js 14](https://img.shields.io/badge/Next.js-14-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)](https://nextjs.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.3-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![LangChain](https://img.shields.io/badge/LangChain-OpenAI-1C3C3C?style=for-the-badge&logo=langchain&logoColor=white)](https://www.langchain.com/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
+[![PayPal](https://img.shields.io/badge/PayPal%20Payouts-PYUSD-00457C?style=for-the-badge&logo=paypal&logoColor=white)](https://developer.paypal.com/)
+[![MCP](https://img.shields.io/badge/MCP%20%2B%20ACP-agent%20discovery-6E56CF?style=for-the-badge)](SPEC-mcp-server.md)
+[![License: MIT](https://img.shields.io/badge/License-MIT-0a84ff?style=for-the-badge)](LICENSE)
+
 </div>
 
-**Cham.ai | PayPal AI Hackathon 2026 Winner**
+<br/>
 
----
+> **Cham.ai** reimagines the traditional community savings circle (chama / tontine) for the digital age — pooling money, deciding together through an AI financial copilot and a three-agent governance council, and settling instantly with **PayPal Payouts** and **PYUSD**.
 
-## Table of Contents
+**Built for:** PayPal AI Hackathon 2026 · Category: *Best Use of PayPal + AI*
 
-1. [What is Cham.ai?](#what-is-cham-ai)
-2. [PayPal AI Hackathon 2026 Submission](#paypal-ai-hackathon-2026-submission)
-3. [Key Features](#key-features)
-4. [Architecture](#architecture)
-5. [Quick Start](#quick-start)
-6. [Environment Variables](#environment-variables)
-7. [Demo Walkthrough](#demo-walkthrough)
-8. [License](#license)
+<img src="https://raw.githubusercontent.com/Veeresh-Math/Veeresh-Math/main/assets/divider.svg" width="100%" alt="">
 
----
+## `$ what-it-is`
 
-## What is Cham.ai?
+| Primitive | What it does |
+|---|---|
+| **Savings circles** | Members contribute on a schedule into a shared ledger; funds are distributed by transparent rules |
+| **Investment pools** | Treasury is allocated by AI recommendations with human approval |
+| **Gig escrow** | Payments locked per milestone and released on approval — with AI-assisted dispute resolution |
+| **AI financial copilot** | LangChain agent on OpenAI models for recommendations, risk analysis, and planning |
+| **Agent council** | Trust, Compliance, and Treasury agents vote before any money moves |
+| **Agentic commerce** | MCP server + ACP discovery manifest expose financial tools to external AI assistants |
 
-Cham.ai revolutionizes traditional community savings circles (chamas) for the digital age by enabling **community savings circles, investment pools, and gig worker escrow** with PayPal/PYUSD integration. Our platform combines AI-powered insights with blockchain-stablecoin infrastructure to help communities grow wealth collectively while maintaining trust and transparency through a multi-agent governance council.
+<br/>
 
----
+<img src="https://raw.githubusercontent.com/Veeresh-Math/Veeresh-Math/main/assets/divider.svg" width="100%" alt="">
 
-## PayPal AI Hackathon 2026 Submission
+## `$ core-journeys`
 
-### Category: Best Use of PayPal + AI
+```mermaid
+flowchart LR
+    A["1 · Open a circle<br/>name · amount · cadence · invite link"] --> B["2 · Contribute<br/>PayPal Checkout + webhook confirmation"]
+    B --> C["3 · Agent proposes split"]
+    C --> D{"4 · Agent Council<br/>Trust · Compliance · Treasury"}
+    D -->|"consensus"| E["5 · Human approves once"]
+    D -->|"reject"| C
+    E --> F["6 · PayPal Payouts settles<br/>PYUSD on Arbitrum / Solana"]
+    F --> G["Receipts for every member"]
+```
 
-This submission demonstrates the perfect synergy between PayPal's global payment infrastructure and advanced AI capabilities to create a revolutionary wealth-building platform for underserved communities. Cham.ai leverages PayPal's sandbox integration, AI agentic governance, and PYUSD stablecoin to deliver a secure, transparent, and scalable solution for community finance.
+Every step produces a shared ledger entry — no spreadsheets, no manual reconciliation.
 
-### Key Hackathon Features
+<br/>
 
-- **PayPal Sandbox Integration**: Complete payment processing with PayPal's REST SDK, including payouts, refunds, and webhook handling
-- **LangChain AI Agent**: Intelligent financial copilot for investment recommendations and risk analysis
-- **Agent Council**: Multi-agent consensus system with Trust, Compliance, and Treasury agents
-- **PYUSD Stablecoin Support**: USD-pegged stablecoin for fast, low-cost cross-border transactions
+<img src="https://raw.githubusercontent.com/Veeresh-Math/Veeresh-Math/main/assets/divider.svg" width="100%" alt="">
 
-### Tech Stack
+## `$ the-agent-council`
 
-| Technology | Purpose |
-|------------|---------|
-| **Next.js 14** | React framework with App Router |
-| **TypeScript** | Type-safe development |
-| **Tailwind CSS** | Utility-first styling |
-| **shadcn/ui** | Component library |
-| **LangChain/OpenAI** | AI agent development |
-| **PayPal REST SDK** | Payment processing |
-| **PYUSD** | Stablecoin integration |
+Three specialist agents deliberate on every transaction and vote before execution:
 
----
+<table>
+<tr>
+<td width="33%" valign="top">
 
-## Key Features
+### 🛡️ Trust Agent
+Scores members on contribution history, community feedback, and behavioural patterns.
 
-### Community Savings Circles (chamas/tontines)
-Create and manage trust-based savings pools where members contribute regularly and receive automated distributions based on predefined rules and AI-optimized timing.
+</td>
+<td width="33%" valign="top">
 
-### AI Financial Copilot (LangChain agent)
-Get intelligent investment recommendations, risk analysis, and financial planning powered by OpenAI models integrated with LangChain.
+### ⚖️ Compliance Agent
+Checks PayPal's regulatory constraints and screens for fraud patterns.
 
-### Agent Council (multi-agent consensus)
-Three specialized agents work together:
-- **Trust Agent**: Evaluates member trustworthiness through behavioral analysis
-- **Compliance Agent**: Ensures regulatory adherence and transaction validation
-- **Treasury Agent**: Manages asset allocation and investment strategies
+</td>
+<td width="33%" valign="top">
 
-### PayPal Payouts Integration
-Seamless money movement with PayPal's global payment network, supporting instant transfers, recurring payments, and batch payouts.
+### 🏦 Treasury Agent
+Verifies fund availability and PYUSD stablecoin liquidity.
 
-### Gig Worker Milestone Escrow
-Secure escrow services for gig workers where payments are released upon milestone completion, with AI-powered dispute resolution.
+</td>
+</tr>
+</table>
 
-### ACP Endpoints for AI Agent Discovery
-Standardized Agentic Commerce Protocol endpoints enabling external AI agents to discover and integrate with our platform.
+> Streamed in real time to the UI (`POST` deliberation via SSE) — the user watches each agent think, vote, and reach consensus.
 
-### MCP Server for External Agent Access
-Model Context Protocol server providing structured access to Cham.ai's data and services for external AI systems.
+```mermaid
+sequenceDiagram
+    participant U as Circle Member
+    participant C as Copilot
+    participant T as Trust Agent
+    participant K as Compliance Agent
+    participant R as Treasury Agent
+    participant P as PayPal
 
-### Trust Scoring System
-Dynamic reputation scoring that evaluates members based on contribution history, community feedback, and AI-assessed behavior patterns.
+    U->>C: Request distribution
+    C->>T: Analyze member trust
+    C->>K: Check regulatory + fraud rules
+    C->>R: Verify PYUSD / fund liquidity
+    T-->>C: APPROVE / REJECT
+    K-->>C: APPROVE / REJECT
+    R-->>C: APPROVE / REJECT
+    C->>U: Consensus + proposed split
+    U->>P: One-tap approval
+    P-->>U: Payout receipts
+```
 
----
+<br/>
 
-## Architecture
+<img src="https://raw.githubusercontent.com/Veeresh-Math/Veeresh-Math/main/assets/divider.svg" width="100%" alt="">
 
-### Frontend
-- **Next.js 14 App Router**: React framework with server-side rendering
-- **Tailwind CSS**: Utility-first styling system
-- **GSAP animations**: Smooth, performant animations
-- **shadcn/ui**: Component library with radix primitives
+## `$ features`
 
-### Backend
-- **Streamlit (app.py)**: Python backend for AI agents and business logic
-- **PayPal REST SDK**: Payment processing and integration
-- **LangChain**: AI agent framework and tool orchestration
+- **Circle management** — invite links, shared ledger from minute one, contribution cadence
+- **PayPal Checkout** — webhook signature validation and idempotent confirmation
+- **Payouts API** — batch distributions to members with automatic receipts
+- **PYUSD stablecoin** — USD-pegged settlement on Arbitrum / Solana
+- **Gig milestone escrow** — lock per milestone, release on approval, AI dispute resolution
+- **AI copilot** — streaming chat with financial tools (`/copilot` workspace)
+- **Trust scoring engine** — dynamic reputation, unit-tested (`trust-score.test.ts`)
+- **MCP server** — SSE transport + `llms.txt` manifest, API-key auth, rate limits
+- **ACP discovery** — `.well-known/agentic-commerce.json` exposes the platform to external agents
+- **Analytics** — treasury performance, contribution rhythm, member growth (Recharts)
+- **Auth** — Neon Better Auth with signup, login, password reset, and middleware-protected routes
+- **Accessibility-first** — semantic HTML, aria-labels on icon buttons, focus-visible rings, `prefers-reduced-motion` honoured
 
-### Database
-- **PostgreSQL**: Relational database with ACID compliance
-- **Drizzle ORM**: TypeScript-first ORM for database interactions
+<br/>
 
-### Auth
-- **Neon Managed Better Auth**: Modern authentication with user management
+<img src="https://raw.githubusercontent.com/Veeresh-Math/Veeresh-Math/main/assets/divider.svg" width="100%" alt="">
 
----
+## `$ architecture`
 
-## Quick Start
+```mermaid
+flowchart LR
+    subgraph WEB["Next.js 14 App Router"]
+        L["Landing<br/>GSAP + liquid glass"]
+        D["Dashboard<br/>communities · copilot · gigs · analytics"]
+        API["API routes<br/>Zod-validated"]
+    end
 
-1. **Clone the repository**
-   ash
-   git clone https://github.com/Veeresh-Math/chama-ai.git
-   cd chama-ai
-   
+    subgraph PY["FastAPI backend/main.py"]
+        COP["Copilot<br/>LangChain + OpenAI"]
+        COUNCIL["Agent Council<br/>Trust · Compliance · Treasury"]
+        SKILL["CommunitySavingsSkill<br/>trust + distribution logic"]
+    end
 
-2. **Install dependencies**
-   ash
-   npm install
-   
+    subgraph DATA["Data"]
+        PG[("PostgreSQL · Neon<br/>Drizzle ORM")]
+        REDIS[("Upstash Redis<br/>cache + limits")]
+        SB[("Supabase<br/>storage")]
+    end
 
-3. **Copy environment file**
-   ash
-   cp .env.example .env.local
-   
+    subgraph PAY["Payments"]
+        PP["PayPal REST SDK<br/>Checkout · Payouts · Webhooks"]
+        USD["PYUSD stablecoin"]
+    end
 
-4. **Set environment variables** (see below)
+    ACP["MCP server + ACP manifest<br/>external AI agents"]
 
-5. **Push database schema**
-   ash
-   npm run db:push
-   
+    L --> D --> API
+    API --> PG
+    API --> REDIS
+    API --> PP
+    API --> COP
+    COP --> COUNCIL --> SKILL
+    COUNCIL --> PP
+    PP --> USD
+    ACP --> API
+```
 
-6. **Run development server**
-   ash
-   npm run dev
-   
+| Workspace | Path | Purpose |
+|---|---|---|
+| Landing | `src/app/page.tsx` | Marketing site — hero, features, pricing, FAQ, trust bar |
+| Dashboard | `src/app/(dashboard)/dashboard` | Circle overview and actions |
+| Communities | `src/app/(dashboard)/communities` | Create circles, contribute, distribute |
+| Copilot | `src/app/(dashboard)/copilot` | AI financial chat + agent council |
+| Gigs | `src/app/(dashboard)/gigs` | Milestone escrow |
+| Analytics | `src/app/(dashboard)/analytics` | Treasury + growth charts |
+| Agent surface | `src/app/api/mcp/*`, `.well-known/agentic-commerce.json` | MCP + ACP |
 
-7. **Visit the application**
-   Open http://localhost:3000 in your browser
+<br/>
 
----
+<img src="https://raw.githubusercontent.com/Veeresh-Math/Veeresh-Math/main/assets/divider.svg" width="100%" alt="">
 
-## Environment Variables
+## `$ stack`
 
-Required environment variables for Cham.ai:
-
-| Variable | Description |
-|----------|-------------|
-| **DATABASE_URL** | PostgreSQL connection string (Neon) |
-| **NEXT_PUBLIC_SUPABASE_URL** | Supabase project URL |
-| **NEXT_PUBLIC_SUPABASE_ANON_KEY** | Supabase anonymous key |
-| **SUPABASE_SERVICE_ROLE_KEY** | Supabase service role key |
-| **OPENAI_API_KEY** | OpenAI API key for LangChain agent |
-| **PAYPAL_MODE** | PayPal environment (sandbox/production) |
-| **PAYPAL_CLIENT_ID** | PayPal REST API client ID |
-| **PAYPAL_CLIENT_SECRET** | PayPal REST API client secret |
-| **PAYPAL_WEBHOOK_ID** | PayPal webhook ID for event handling |
-
-Additional optional variables:
-
-| Variable | Description |
-|----------|-------------|
-| **NEON_AUTH_BASE_URL** | Neon Better Auth base URL |
-| **NEON_AUTH_COOKIE_SECRET** | Secret for auth cookies |
-
----
-
-## Demo Walkthrough
-
-[![Video Walkthrough](https://img.youtube.com/vi/dQw4w9WgXcQ/0.jpg)](https://www.youtube.com/watch?v=dQw4w9WgXcQ)
-
-**Video demonstrating Cham.ai's key features (3 minutes):**
-
-1. **Create account ? Start circle**: New users register and create their first savings circle with initial parameters and member invites.
-
-2. **Members contribute ? Trust scoring**: Circle members contribute funds, with their trust scores dynamically updated based on contribution behavior and community feedback.
-
-3. **AI analyzes treasury ? Agent Council consensus**: The AI Financial Copilot analyzes treasury performance, and the Agent Council (Trust/Compliance/Treasury) reaches consensus on optimal investment strategies.
-
-4. **Approve ? PayPal Payout execution**: The council approves investment decisions, triggering automatic PayPal payouts to members or reinvestment in the treasury.
-
----
-
-## License
-
-Distributed under the MIT License. See LICENSE for more information.
-
----
+| Layer | Technology | Purpose |
+|---|---|---|
+| Framework | Next.js 14 (App Router), React 18, TypeScript | SSR + type-safe UI |
+| Styling | Tailwind CSS, shadcn/ui, Radix primitives | Design system |
+| Motion | GSAP, Framer Motion | Scroll reveals, transitions (reduced-motion safe) |
+| Charts | Recharts | Treasury + analytics |
+| AI | LangChain + OpenAI (GPT-4o class) | Copilot, agent council |
+| AI backend (demo) | FastAPI + LangChain (`backend/main.py`) | Streaming deliberation + tools |
+| Payments | PayPal REST SDK, Payouts, PYUSD | Checkout, payouts, stablecoin |
+| Database | PostgreSQL (Neon) + Drizzle ORM | Relational ledger |
+| Cache | Upstash Redis | Query cache + rate limits |
+| Auth | Neon Better Auth, Supabase | Sessions + user management |
+| Agent discovery | MCP (SSE), ACP manifest | External agent access |
+| Testing | Vitest, Testing Library, Playwright | Unit, component, E2E |
 
 <div align="center">
-  <p>
-    <a href="https://github.com/Veeresh-Math/chama-ai">? Star on GitHub</a>
-    &nbsp;&nbsp;�&nbsp;&nbsp;
-    <a href="https://github.com/Veeresh-Math/chama-ai/issues">?? Report Bug</a>
-    &nbsp;&nbsp;�&nbsp;&nbsp;
-    <a href="https://github.com/Veeresh-Math/chama-ai/issues">? Request Feature</a>
-  </p>
-  
-  **PayPal AI Hackathon 2026 � Best Use of PayPal + AI � ($000 Prize)**
+<img src="https://skillicons.dev/icons?i=nextjs,react,ts,tailwind,fastapi,python,postgres,redis,supabase,git" height="40" alt="Next.js, React, TypeScript, Tailwind, FastAPI, Python, PostgreSQL, Redis, Supabase">
 </div>
 
+<br/>
+
+<img src="https://raw.githubusercontent.com/Veeresh-Math/Veeresh-Math/main/assets/divider.svg" width="100%" alt="">
+
+## `$ quickstart`
+
+```bash
+git clone https://github.com/Veeresh-Math/chama-ai.git
+cd chama-ai
+npm install
+
+cp .env.example .env.local        # fill in the variables below
+npm run db:push                   # push Drizzle schema to Neon Postgres
+npm run dev                       # http://localhost:3000
+```
+
+**Python agent backend (optional — streaming agent council):**
+
+```bash
+pip install -r requirements.txt
+uvicorn backend.main:app --reload --port 8000
+```
+
+<details>
+<summary><b>Environment variables</b></summary>
+<br/>
+
+| Variable | Description |
+|---|---|
+| `DATABASE_URL` | PostgreSQL connection string (Neon) |
+| `NEXT_PUBLIC_SUPABASE_URL` | Supabase project URL |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase anonymous key |
+| `SUPABASE_SERVICE_ROLE_KEY` | Supabase service role key |
+| `OPENAI_API_KEY` | OpenAI key for the LangChain agent |
+| `PAYPAL_MODE` | `sandbox` or `production` |
+| `PAYPAL_CLIENT_ID` | PayPal REST client ID |
+| `PAYPAL_CLIENT_SECRET` | PayPal REST client secret |
+| `PAYPAL_WEBHOOK_ID` | PayPal webhook ID |
+| `NEON_AUTH_BASE_URL` | Neon Better Auth base URL |
+| `NEON_AUTH_COOKIE_SECRET` | Auth cookie signing secret |
+
+> Never commit real credentials — keep them in `.env.local` (git-ignored).
+
+</details>
+
+<br/>
+
+<img src="https://raw.githubusercontent.com/Veeresh-Math/Veeresh-Math/main/assets/divider.svg" width="100%" alt="">
+
+## `$ testing`
+
+```bash
+npm test              # Vitest unit + integration suites
+npm run test:e2e      # Playwright end-to-end
+npm run test:mcp      # MCP protocol tests only
+npm run typecheck     # tsc --noEmit
+npm run lint          # next lint
+```
+
+Suites cover auth, dashboard, homepage discovery, communities, gigs, trust scoring, MCP server/SSE protocol, llms.txt, and integration flows.
+
+<br/>
+
+<img src="https://raw.githubusercontent.com/Veeresh-Math/Veeresh-Math/main/assets/divider.svg" width="100%" alt="">
+
+## `$ docs`
+
+| Document | What's inside |
+|---|---|
+| [PRODUCT.md](PRODUCT.md) | Product spec, personas, journeys, success metrics |
+| [DESIGN.md](DESIGN.md) | Visual system, tokens, accessibility rules |
+| [HACKATHON_SUBMISSION.md](HACKATHON_SUBMISSION.md) | Submission checklist + integration highlights |
+| [DEMO_SCRIPT.md](DEMO_SCRIPT.md) | 3-minute demo walkthrough |
+| [SPEC-mcp-server.md](SPEC-mcp-server.md) | MCP server protocol specification |
+| [SPEC-trust-score-util.md](SPEC-trust-score-util.md) | Trust scoring algorithm spec |
+| [docs/](docs/) | MCP inspector notes + security review |
+
+<details>
+<summary><b>Demo walkthrough</b></summary>
+
+1. **Create account → start circle** — register, name the circle, set contribution amount and cadence, invite members by link.
+2. **Members contribute → trust scoring** — contributions land in the shared ledger; trust scores update dynamically.
+3. **AI analyses treasury → council consensus** — the copilot proposes a split; Trust, Compliance, and Treasury agents deliberate and vote.
+4. **Approve → PayPal payout executes** — one human approval triggers PayPal Payouts / PYUSD settlement with receipts.
+
+</details>
+
+<br/>
+
+## `$ project-map`
+
+```
+chama-ai/
+├── src/
+│   ├── app/
+│   │   ├── page.tsx                 # Landing
+│   │   ├── (dashboard)/             # dashboard · communities · copilot · gigs · analytics
+│   │   ├── api/                     # communities · copilot · gigs · mcp · users · analytics
+│   │   ├── .well-known/agentic-commerce.json/   # ACP discovery
+│   │   └── login · signup · reset-password · settings
+│   ├── components/
+│   │   ├── landing/                 # hero · features · pricing · FAQ · trust bar
+│   │   ├── ui/                      # shadcn/ui primitives
+│   │   └── animations/              # GSAP FadeIn · ScrollReveal · Stagger
+│   ├── db/                          # Drizzle schema
+│   ├── lib/                         # utils, auth, helpers
+│   └── tests/                       # Vitest suites
+├── backend/main.py                  # FastAPI agent council + PayPal flows
+├── backend/requirements.txt
+├── docs/                            # MCP spec, security review
+├── landing-page/                    # Standalone landing variant
+├── design/tokens.json               # Design tokens
+├── playwright.config.ts
+├── drizzle.config.ts
+├── package.json
+└── README.md
+```
+
+<br/>
+
+<img src="https://raw.githubusercontent.com/Veeresh-Math/Veeresh-Math/main/assets/divider.svg" width="100%" alt="">
+
+<div align="center">
+
+### 💡 Design principle
+
+> Real money demands real trust — **AI proposes, agents verify, humans approve.**
+
+**MIT Licence** · Built for the **PayPal AI Hackathon 2026**
+
+<sub>Designed &amp; built by <strong>Veeresh Math</strong> · 2026 · Aurora Glass system</sub>
+
+</div>
